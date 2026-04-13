@@ -1,0 +1,186 @@
+[
+  {
+    "id": "b9fd2622-67ab-476c-a0de-c3c7d851cd44",
+    "title": "Dialnet-FundamentosHistoricosDeLaBiometriaAplicadaALaDefen-9313904",
+    "original_filename": "Dialnet-FundamentosHistoricosDeLaBiometriaAplicadaALaDefen-9313904.pdf",
+    "stored_filename": "b9fd2622-67ab-476c-a0de-c3c7d851cd44_Dialnet-FundamentosHistoricosDeLaBiometriaAplicadaALaDefen-9313904.pdf",
+    "status": "processed",
+    "created_at": "2026-04-13T21:02:15.862839+00:00",
+    "updated_at": "2026-04-13T21:42:37.622326+00:00",
+    "collection_name": "pdf_chat_b9fd2622_67ab_476c_a0de_c3c7d851cd44",
+    "file_path": "/app/backend/data/uploads/b9fd2622-67ab-476c-a0de-c3c7d851cd44_Dialnet-FundamentosHistoricosDeLaBiometriaAplicadaALaDefen-9313904.pdf",
+    "file_size": 358230,
+    "page_count": 14,
+    "chunk_count": 83,
+    "error_message": null,
+    "last_answer": "El contenido trata sobre el an\u00e1lisis de la biometr\u00eda aplicada a la defensa, explorando su implementaci\u00f3n en sistemas de armamento y las implicaciones \u00e9ticas y sociales que conlleva. Se discuten las revoluciones tecnol\u00f3gicas recientes y su impacto en las relaciones entre estados, as\u00ed como la escasez de estudios previos sobre el tema. Adem\u00e1s, se menciona la necesidad de considerar nuevas formas de entendimiento del ser humano en relaci\u00f3n con la tecnolog\u00eda biom\u00e9trica y la inteligencia artificial. \n\nReferencias: [1], [2], [3], [4].",
+    "last_question": "de que trata el contenido",
+    "summary": null,
+    "summary_pages": [],
+    "suggested_questions": [],
+    "steps": [
+      {
+        "key": "extract_text",
+        "label": "Extrayendo texto",
+        "status": "done"
+      },
+      {
+        "key": "split_chunks",
+        "label": "Dividiendo en chunks",
+        "status": "done"
+      },
+      {
+        "key": "create_embeddings",
+        "label": "Creando embeddings",
+        "status": "done"
+      },
+      {
+        "key": "store_vectors",
+        "label": "Guardando en PGVector",
+        "status": "done"
+      }
+    ]
+  },
+  {
+    "id": "5771c6c3-d18d-45bc-b659-5af13a1ca43a",
+    "title": "Dialnet-BiometriaEnElContextoDeLaCiberseguridadRetosEmpres-10222515",
+    "original_filename": "Dialnet-BiometriaEnElContextoDeLaCiberseguridadRetosEmpres-10222515.pdf",
+    "stored_filename": "5771c6c3-d18d-45bc-b659-5af13a1ca43a_Dialnet-BiometriaEnElContextoDeLaCiberseguridadRetosEmpres-10222515.pdf",
+    "status": "processed",
+    "created_at": "2026-04-13T22:14:21.670827+00:00",
+    "updated_at": "2026-04-14T00:48:42.719694+00:00",
+    "collection_name": "pdf_chat_5771c6c3_d18d_45bc_b659_5af13a1ca43a",
+    "file_path": "/app/backend/data/uploads/5771c6c3-d18d-45bc-b659-5af13a1ca43a_Dialnet-BiometriaEnElContextoDeLaCiberseguridadRetosEmpres-10222515.pdf",
+    "file_size": 313394,
+    "page_count": 21,
+    "chunk_count": 61,
+    "error_message": null,
+    "last_answer": "**RETOS EN LA IMPLEMENTACI\u00d3N DE TECNOLOG\u00cdAS BIOM\u00c9TRICAS**\n\nLa implementaci\u00f3n de tecnolog\u00edas biom\u00e9tricas enfrenta varios retos significativos. Uno de los principales desaf\u00edos es la **Infraestructura Tecnol\u00f3gica**. Para la adopci\u00f3n de la firma digital biom\u00e9trica, es esencial contar con una infraestructura adecuada tanto por parte de las entidades bancarias como de los usuarios. Esto incluye sistemas de informaci\u00f3n con capacidad de procesamiento suficiente, dispositivos biom\u00e9tricos precisos y redes de comunicaci\u00f3n seguras y r\u00e1pidas (p. 12). \n\n**Subtema**: Otro reto importante es el **Almacenamiento y Gesti\u00f3n de Datos**. Los bancos deben establecer sistemas de almacenamiento seguros y eficientes para manejar los datos biom\u00e9tricos, ya que se trata de informaci\u00f3n altamente sensible. La gesti\u00f3n adecuada de estos datos es crucial para garantizar la seguridad y la privacidad (p. 12).\n\n**Subtema**: Adem\u00e1s, los **costos significativos** asociados a la implementaci\u00f3n de esta tecnolog\u00eda pueden ser un obst\u00e1culo. Los dispositivos necesarios para captar y procesar datos biom\u00e9tricos pueden no ser accesibles para ciertos grupos socioecon\u00f3micos, lo que limita su adopci\u00f3n (p. 14).\n\n**Subtema**: La **Educaci\u00f3n y Conciencia** tambi\u00e9n juegan un papel fundamental. La falta de conocimiento sobre c\u00f3mo utilizar la tecnolog\u00eda de firma digital biom\u00e9trica y sus beneficios puede dificultar su aceptaci\u00f3n, especialmente en \u00e1reas con baja penetraci\u00f3n de tecnolog\u00edas de la informaci\u00f3n (p. 14).\n\n**Subtema**: Finalmente, la **Adopci\u00f3n por Parte de las Instituciones Financieras** es crucial. Estas deben estar dispuestas a promover la tecnolog\u00eda, a pesar de los altos costos iniciales en infraestructura y adaptaci\u00f3n de procesos, para facilitar su uso entre los clientes (p. 14). \n\nEn resumen, la implementaci\u00f3n de tecnolog\u00edas biom\u00e9tricas enfrenta retos relacionados con la infraestructura, la gesti\u00f3n de datos, los costos, la educaci\u00f3n y la disposici\u00f3n de las instituciones financieras para adoptar estas innovaciones.",
+    "last_question": "\u00bfCu\u00e1les son los principales retos que enfrenta la implementaci\u00f3n de tecnolog\u00edas biom\u00e9tricas?",
+    "summary": "- La biometr\u00eda es fundamental en ciberseguridad, facilitando la autenticaci\u00f3n segura y previniendo fraudes, especialmente en el sector financiero [p.1].\n- La adopci\u00f3n de tecnolog\u00edas biom\u00e9tricas enfrenta retos como la regulaci\u00f3n, la privacidad y la infraestructura tecnol\u00f3gica, que son cr\u00edticos para su implementaci\u00f3n [p.2].\n- La firma digital biom\u00e9trica se destaca por su capacidad de verificar identidades mediante caracter\u00edsticas \u00fanicas, aunque su implementaci\u00f3n requiere una infraestructura robusta y pol\u00edticas claras de protecci\u00f3n de datos [p.3].",
+    "summary_pages": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "suggested_questions": [
+      "\u00bfCu\u00e1les son los costos asociados a la implementaci\u00f3n de dispositivos biom\u00e9tricos para los usuarios?",
+      "\u00bfQu\u00e9 tipo de infraestructura tecnol\u00f3gica es necesaria para implementar la firma digital biom\u00e9trica?",
+      "\u00bfC\u00f3mo afecta la falta de educaci\u00f3n y conciencia en la adopci\u00f3n de tecnolog\u00edas biom\u00e9tricas?"
+    ],
+    "steps": [
+      {
+        "key": "extract_text",
+        "label": "Extrayendo texto",
+        "status": "done"
+      },
+      {
+        "key": "split_chunks",
+        "label": "Dividiendo en chunks",
+        "status": "done"
+      },
+      {
+        "key": "create_embeddings",
+        "label": "Creando embeddings",
+        "status": "done"
+      },
+      {
+        "key": "store_vectors",
+        "label": "Guardando en PGVector",
+        "status": "done"
+      }
+    ]
+  },
+  {
+    "id": "06fb252c-96b1-4180-87d8-394b02cbff91",
+    "title": "Dialnet-FundamentosHistoricosDeLaBiometriaAplicadaALaDefen-9313904",
+    "original_filename": "Dialnet-FundamentosHistoricosDeLaBiometriaAplicadaALaDefen-9313904.pdf",
+    "stored_filename": "06fb252c-96b1-4180-87d8-394b02cbff91_Dialnet-FundamentosHistoricosDeLaBiometriaAplicadaALaDefen-9313904.pdf",
+    "status": "uploaded",
+    "created_at": "2026-04-14T00:46:36.956340+00:00",
+    "updated_at": "2026-04-14T00:46:36.956365+00:00",
+    "collection_name": "pdf_chat_06fb252c_96b1_4180_87d8_394b02cbff91",
+    "file_path": "/app/backend/data/uploads/06fb252c-96b1-4180-87d8-394b02cbff91_Dialnet-FundamentosHistoricosDeLaBiometriaAplicadaALaDefen-9313904.pdf",
+    "file_size": 358230,
+    "page_count": null,
+    "chunk_count": null,
+    "error_message": null,
+    "last_answer": null,
+    "last_question": null,
+    "summary": null,
+    "summary_pages": [],
+    "suggested_questions": [],
+    "steps": [
+      {
+        "key": "extract_text",
+        "label": "Extrayendo texto",
+        "status": "pending"
+      },
+      {
+        "key": "split_chunks",
+        "label": "Dividiendo en chunks",
+        "status": "pending"
+      },
+      {
+        "key": "create_embeddings",
+        "label": "Creando embeddings",
+        "status": "pending"
+      },
+      {
+        "key": "store_vectors",
+        "label": "Guardando en PGVector",
+        "status": "pending"
+      }
+    ]
+  },
+  {
+    "id": "07363fb8-3508-4773-b157-8d17edf6c909",
+    "title": "entrega marco conceptual ",
+    "original_filename": "entrega marco conceptual .pdf",
+    "stored_filename": "07363fb8-3508-4773-b157-8d17edf6c909_entrega_marco_conceptual_.pdf",
+    "status": "processed",
+    "created_at": "2026-04-14T00:47:19.650134+00:00",
+    "updated_at": "2026-04-14T00:48:25.124556+00:00",
+    "collection_name": "pdf_chat_07363fb8_3508_4773_b157_8d17edf6c909",
+    "file_path": "/app/backend/data/uploads/07363fb8-3508-4773-b157-8d17edf6c909_entrega_marco_conceptual_.pdf",
+    "file_size": 26986,
+    "page_count": 1,
+    "chunk_count": 1,
+    "error_message": null,
+    "last_answer": "No encontre suficiente contexto en el documento para responder con seguridad.",
+    "last_question": "\u00bfQui\u00e9nes ser\u00e1n los responsables de la revisi\u00f3n del marco conceptual una vez que se haya presentado?",
+    "summary": "- La actividad consiste en elaborar un marco conceptual como parte del curso de Proyecto de Graduaci\u00f3n en la Facultad de Ingenier\u00eda en Sistemas de la Universidad Mariano G\u00e1lvez de Guatemala, con un valor de 20 puntos [p.1].\n- Se menciona la importancia de conocer la verdad, citando la frase \"Conocer\u00e9is la verdad y la verdad os har\u00e1 libres\", lo que puede implicar un enfoque \u00e9tico en el desarrollo del proyecto [p.1].\n- Se proporciona un enlace a un documento de Google donde se puede encontrar la primera versi\u00f3n del marco conceptual, lo que sugiere que se espera un trabajo colaborativo o revisi\u00f3n en l\u00ednea [p.1].",
+    "summary_pages": [
+      1
+    ],
+    "suggested_questions": [
+      "\u00bfCu\u00e1l es la fecha l\u00edmite para la entrega del marco conceptual?",
+      "\u00bfQu\u00e9 criterios se utilizar\u00e1n para evaluar el marco conceptual?",
+      "\u00bfExisten ejemplos de marcos conceptuales anteriores que se puedan consultar?"
+    ],
+    "steps": [
+      {
+        "key": "extract_text",
+        "label": "Extrayendo texto",
+        "status": "done"
+      },
+      {
+        "key": "split_chunks",
+        "label": "Dividiendo en chunks",
+        "status": "done"
+      },
+      {
+        "key": "create_embeddings",
+        "label": "Creando embeddings",
+        "status": "done"
+      },
+      {
+        "key": "store_vectors",
+        "label": "Guardando en PGVector",
+        "status": "done"
+      }
+    ]
+  }
+]

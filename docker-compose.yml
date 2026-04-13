@@ -1,0 +1,45 @@
+services:
+  pgvector:
+    image: pgvector/pgvector:pg18-trixie
+    container_name: week8-pgvector
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: week_8
+    ports:
+      - "5434:5432"
+    volumes:
+      - week8_pgvector_data:/var/lib/postgresql
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: week8-api
+    depends_on:
+      - pgvector
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      PGVECTOR_CONNECTION: postgresql+psycopg://postgres:postgres@pgvector:5432/week_8
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/data:/app/backend/data
+      - ./docs:/app/docs
+
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.ui
+    container_name: week8-ui
+    depends_on:
+      - api
+    environment:
+      VITE_API_URL: http://localhost:8000
+    ports:
+      - "5176:5176"
+    volumes:
+      - ./ui:/app
+      - /app/node_modules
+
+volumes:
+  week8_pgvector_data:
