@@ -107,8 +107,11 @@ function App() {
   const [isUploading, setIsUploading] = useState(false)
   const [isProcessing, setIsProcessing] = useState(false)
   const [isAsking, setIsAsking] = useState(false)
+  const [areMiniFragmentsVisible, setAreMiniFragmentsVisible] = useState(true)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const fileInputRef = useRef<HTMLInputElement | null>(null)
+  const chatScrollRef = useRef<HTMLDivElement | null>(null)
+  const processingDocumentIdRef = useRef<string | null>(null)
 
   const selectedDocument =
     documents.find((document) => document.id === selectedDocumentId) ?? null
@@ -122,6 +125,31 @@ function App() {
       setSelectedDocumentId(documents[0].id)
     }
   }, [documents, selectedDocument])
+
+  useEffect(() => {
+    if (!selectedDocument) return
+    if (selectedDocument.status === 'uploaded') {
+      void processDocument(selectedDocument.id)
+    }
+  }, [selectedDocument?.id, selectedDocument?.status])
+
+  useEffect(() => {
+    if (selectedDocument?.status !== 'processing') return
+
+    const intervalId = window.setInterval(() => {
+      void refreshSelectedDocument(selectedDocument.id)
+    }, 2500)
+
+    return () => window.clearInterval(intervalId)
+  }, [selectedDocument?.id, selectedDocument?.status])
+
+  useEffect(() => {
+    if (!chatScrollRef.current) return
+    chatScrollRef.current.scrollTo({
+      top: chatScrollRef.current.scrollHeight,
+      behavior: 'smooth',
+    })
+  }, [chat, fragments, selectedDocument?.summary])
 
   async function fetchDocuments() {
     setIsLoadingDocuments(true)
@@ -146,6 +174,38 @@ function App() {
     setDocuments((current) =>
       current.map((item) => (item.id === updated.id ? updated : item)),
     )
+  }
+
+  async function processDocument(documentId: string) {
+    if (processingDocumentIdRef.current === documentId) return
+
+    processingDocumentIdRef.current = documentId
+    setIsProcessing(true)
+    setErrorMessage(null)
+    try {
+      const response = await fetch(`${API_URL}/documents/${documentId}/process`, {
+        method: 'POST',
+      })
+
+      const payload = await response.json()
+      if (!response.ok) {
+        throw new Error(payload.detail ?? 'No fue posible procesar el documento.')
+      }
+
+      const processed = payload.document as DocumentItem
+      setDocuments((current) =>
+        current.map((item) => (item.id === processed.id ? processed : item)),
+      )
+      setSelectedDocumentId(processed.id)
+    } catch (error) {
+      setErrorMessage(
+        error instanceof Error ? error.message : 'Error durante el procesamiento.',
+      )
+      await refreshSelectedDocument(documentId)
+    } finally {
+      processingDocumentIdRef.current = null
+      setIsProcessing(false)
+    }
   }
 
   async function handleUpload(event: ChangeEvent<HTMLInputElement>) {
@@ -174,6 +234,7 @@ function App() {
       setSelectedDocumentId(uploaded.id)
       setChat([])
       setFragments([])
+      await processDocument(uploaded.id)
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : 'Error al subir el PDF.')
     } finally {
@@ -181,36 +242,6 @@ function App() {
       if (fileInputRef.current) {
         fileInputRef.current.value = ''
       }
-    }
-  }
-
-  async function handleProcess() {
-    if (!selectedDocument) return
-
-    setIsProcessing(true)
-    setErrorMessage(null)
-    try {
-      const response = await fetch(`${API_URL}/documents/${selectedDocument.id}/process`, {
-        method: 'POST',
-      })
-
-      const payload = await response.json()
-      if (!response.ok) {
-        throw new Error(payload.detail ?? 'No fue posible procesar el documento.')
-      }
-
-      const processed = payload.document as DocumentItem
-      setDocuments((current) =>
-        current.map((item) => (item.id === processed.id ? processed : item)),
-      )
-      setSelectedDocumentId(processed.id)
-    } catch (error) {
-      setErrorMessage(
-        error instanceof Error ? error.message : 'Error durante el procesamiento.',
-      )
-      await refreshSelectedDocument(selectedDocument.id)
-    } finally {
-      setIsProcessing(false)
     }
   }
 
@@ -369,6 +400,7 @@ function App() {
                     setSelectedDocumentId(document.id)
                     setFragments([])
                     setChat([])
+                    setAreMiniFragmentsVisible(true)
                   }}
                 >
                   <div className="document-icon">📄</div>
@@ -383,14 +415,21 @@ function App() {
             <div className="processing-box">
               <div className="processing-header">
                 <h3>Estado del procesamiento</h3>
-                <button
-                  className="process-button"
-                  disabled={!selectedDocument || isProcessing}
-                  onClick={handleProcess}
-                >
-                  {isProcessing ? 'Procesando...' : 'Iniciar'}
-                </button>
+                <span className={`status-chip ${selectedDocument?.status ?? 'idle'}`}>
+                  {isProcessing || selectedDocument?.status === 'processing'
+                    ? 'Automatico'
+                    : selectedDocument?.status === 'processed'
+                      ? 'Listo'
+                      : selectedDocument
+                        ? 'En espera'
+                        : 'Sin documento'}
+                </span>
               </div>
+
+              <p className="processing-note">
+                El analisis arranca automaticamente al subir tu PDF. Solo espera a que
+                todos los pasos queden en verde.
+              </p>
 
               {selectedDocument ? (
                 <ol className="steps-list">
@@ -431,7 +470,8 @@ function App() {
 
             {errorMessage && <div className="banner-error">{errorMessage}</div>}
 
-            <div className="chat-content">
+            <div className="chat-body">
+              <div className="chat-content" ref={chatScrollRef}>
               {selectedDocument?.summary && chat.length === 0 && (
                 <article className="message-bubble assistant summary-card">
                   <h3>Resumen inicial</h3>
@@ -490,22 +530,34 @@ function App() {
                   )}
                 </article>
               ))}
-            </div>
+              </div>
 
-            <div className="fragment-strip">
-              <h3>Fragmentos recuperados</h3>
-              <div className="mini-fragments">
-                {fragments.slice(0, 3).map((fragment) => (
-                  <div key={fragment.id} className="mini-fragment">
-                    <div className="mini-fragment-header">
-                      <span>#{fragment.reference.index}</span>
-                      <span>{fragment.reference.page_label}</span>
-                    </div>
-                    <p>{fragment.snippet.slice(0, 120)}...</p>
+              <div className="fragment-strip">
+                <div className="fragment-strip-header">
+                  <h3>Fragmentos recuperados</h3>
+                  <button
+                    type="button"
+                    className="toggle-fragments-button"
+                    onClick={() => setAreMiniFragmentsVisible((current) => !current)}
+                  >
+                    {areMiniFragmentsVisible ? 'Ocultar' : 'Mostrar'}
+                  </button>
+                </div>
+                {areMiniFragmentsVisible && (
+                  <div className="mini-fragments">
+                    {fragments.slice(0, 3).map((fragment) => (
+                      <div key={fragment.id} className="mini-fragment">
+                        <div className="mini-fragment-header">
+                          <span>#{fragment.reference.index}</span>
+                          <span>{fragment.reference.page_label}</span>
+                        </div>
+                        <p>{fragment.snippet.slice(0, 120)}...</p>
+                      </div>
+                    ))}
+                    {fragments.length === 0 && (
+                      <p className="muted">Aqui apareceran los chunks que ayudaron a responder.</p>
+                    )}
                   </div>
-                ))}
-                {fragments.length === 0 && (
-                  <p className="muted">Aqui apareceran los chunks que ayudaron a responder.</p>
                 )}
               </div>
             </div>
@@ -514,7 +566,11 @@ function App() {
               <textarea
                 value={question}
                 onChange={(event) => setQuestion(event.target.value)}
-                placeholder="Escribe tu pregunta aqui..."
+                placeholder={
+                  selectedDocument?.status === 'processed'
+                    ? 'Escribe tu pregunta aqui...'
+                    : 'Sube un PDF y espera a que termine el procesamiento automatico...'
+                }
                 disabled={!selectedDocument || selectedDocument.status !== 'processed' || isAsking}
               />
               <button
