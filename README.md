@@ -1,5 +1,34 @@
 # CHAT WITH MY PDF con Vectors & Vector Store  (RAG)
 
+## Flujo del sistema
+
+```mermaid
+flowchart TD
+    A[Usuario sube un PDF] --> B[Extraccion de texto con PyPDFLoader]
+    B --> C[Division del texto en chunks]
+    C --> D[Generacion de embeddings con text-embedding-3-large]
+    D --> E[Almacenamiento de vectores en PostgreSQL con pgvector]
+    E --> F[Usuario hace una pregunta]
+    F --> G[La pregunta se convierte en embedding]
+    G --> H[Busqueda semantica de chunks similares]
+    H --> I[Recuperacion de contexto relevante]
+    I --> J[El LLM gpt-4o-mini responde usando ese contexto]
+    J --> K[Se muestran respuesta, paginas y fragmentos recuperados]
+```
+
+## Pasos del pipeline
+
+```mermaid
+flowchart LR
+    A[PDF] --> B[Texto extraido]
+    B --> C[Chunks]
+    C --> D[Embeddings]
+    D --> E[Vector Store]
+    E --> F[Semantic Search]
+    F --> G[Contexto recuperado]
+    G --> H[LLM]
+    H --> I[Respuesta final]
+```
 
 ## requisitos 
 
